@@ -1,0 +1,22 @@
+.navbar {
+  background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  padding: 0 20px;
+}
+.nav-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-weight: 700; font-size: 1.2rem; color: var(--primary); text-decoration: none; }
+.links a {
+  text-decoration: none;
+  color: var(--text-light);
+  margin-left: 20px;
+  font-weight: 500;
+}
+.links a:hover { color: var(--primary); }
+.links a.active { color: var(--primary); }

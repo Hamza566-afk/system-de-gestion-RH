@@ -1,0 +1,55 @@
+<div class="main-container">
+  
+  <div class="header">
+    <h2>Employee List</h2>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input 
+        type="text" 
+        placeholder="Search by CIN..." 
+        [(ngModel)]="searchTerm" 
+        (input)="filterEmployees()"
+      >
+    </div>
+
+    <a routerLink="/add" class="btn-primary"> + Add New</a>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>CIN</th>
+          <th>Role</th>
+          <th>Salary</th>
+          <th class="actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of employees">
+          <td>
+            <div class="user-info">
+              <span class="name">{{ emp.name }} {{ emp.lastname }}</span>
+            </div>
+          </td>
+          <td>
+            <span class="cin-text">{{ emp.cin }}</span>
+          </td>
+          <td><span class="badge">{{ emp.role }}</span></td>
+          <td>DT {{ emp.salary }}</td>
+          <td class="actions-cell">
+            <button [routerLink]="['/edit', emp.id]" [state]="{data: emp}" class="btn-icon edit">✏️</button>
+            <button (click)="deleteEmployee(emp.id!)" class="btn-icon delete">🗑️</button>
+          </td>
+        </tr>
+        <tr *ngIf="employees.length === 0">
+          <td colspan="5" style="text-align: center; padding: 20px; color: #888;">
+            No employees found with that CIN.
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>

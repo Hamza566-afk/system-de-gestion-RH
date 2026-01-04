@@ -1,0 +1,11 @@
+<nav class="navbar">
+  <div class="nav-content">
+    <a routerLink="/" class="logo">EmployeeManager</a>
+    <div class="links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>

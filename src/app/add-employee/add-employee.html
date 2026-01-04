@@ -1,0 +1,48 @@
+<div class="main-container fade-in">
+  <div class="form-card">
+    
+    <div class="form-header">
+      <div class="icon-bg">👤</div>
+      <h2>New Employee</h2>
+      <p>Enter the details to register a new staff member.</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()">      
+      <div class="form-grid">
+        <div class="input-group">
+          <label>First Name</label>
+          <input [(ngModel)]="employee.name" name="name" type="text" placeholder="Hamza" required>
+        </div>
+        <div class="input-group">
+          <label>Last Name</label>
+          <input [(ngModel)]="employee.lastname" name="lastname" type="text" placeholder="Hadded" required>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="input-group">
+          <label>CIN / ID Number</label>
+          <input [(ngModel)]="employee.cin" name="cin" type="text" maxlength="8" placeholder="cin" required>
+        </div>
+        <div class="input-group">
+          <label>Job Role</label>
+          <input [(ngModel)]="employee.role" name="role" type="text" placeholder="Software Engineer" required>
+        </div>
+      </div>
+
+      <div class="input-group full-width">
+        <label>Monthly Salary (DT)</label>
+        <input [(ngModel)]="employee.salary" name="salary" type="number" placeholder="0.00" required>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" routerLink="/dashboard" class="btn-cancel">Cancel</button>
+        <button type="submit" [disabled]="!employee.name" class="btn-submit">
+          <span>Create Employee</span>
+          <span class="arrow">→</span>
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

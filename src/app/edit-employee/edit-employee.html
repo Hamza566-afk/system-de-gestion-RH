@@ -1,0 +1,48 @@
+<div class="main-container fade-in">
+  <div class="form-card">
+    
+    <div class="form-header">
+      <div class="icon-bg edit-icon">✏️</div>
+      <h2>Edit Employee</h2>
+      <p>Update the information for <strong>{{ employee.name }} {{ employee.lastname }}</strong>.</p>
+    </div>
+
+    <form (ngSubmit)="onUpdate()">
+      <div class="form-grid">
+        <div class="input-group">
+          <label>First Name</label>
+          <input [(ngModel)]="employee.name" name="name" type="text" required>
+        </div>
+        <div class="input-group">
+          <label>Last Name</label>
+          <input [(ngModel)]="employee.lastname" name="lastname" type="text" required>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="input-group">
+          <label>CIN / ID Number</label>
+          <input [(ngModel)]="employee.cin" name="cin" maxlength="8" type="text" required>
+        </div>
+        <div class="input-group">
+          <label>Job Role</label>
+          <input [(ngModel)]="employee.role" name="role" type="text" required>
+        </div>
+      </div>
+
+      <div class="input-group full-width">
+        <label>Monthly Salary (DT)</label>
+        <input [(ngModel)]="employee.salary" name="salary" type="number" required>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" routerLink="/dashboard" class="btn-cancel">Cancel</button>
+        <button type="submit" class="btn-submit">
+          <span>Update Details</span>
+          <span class="arrow">→</span>
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
